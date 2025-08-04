@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Friendship Day, Shahriyer!</title>
+    <style>
+        :root {
+            --primary: #8b7cf8;
+            --secondary: #c4b5fd;
+            --light-purple: #e0d7ff;
+            --text: #e2e8f0;
+            --card-bg: rgba(30, 41, 59, 0.95);
+            --letter-bg: rgba(51, 65, 85, 0.9);
+            --shadow: 0 25px 60px -10px rgba(0,0,0,0.4);
+            --transition: 0.25s ease;
+            --night-gradient: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 25%, #16213e 50%, #0f0f23 100%);
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--night-gradient);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+        /* Enhanced Floating Stars */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .star {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0;
+            animation: sparkle 4s ease-in-out infinite;
+            box-shadow: 0 0 6px currentColor;
+        }
+        .star.bright {
+            animation: brightSparkle 3s ease-in-out infinite;
+            box-shadow: 0 0 12px currentColor, 0 0 24px currentColor;
+        }
+        .star.shooting {
+            animation: shootingStar 8s linear infinite;
+            border-radius: 2px;
+        }
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        @keyframes brightSparkle {
+            0%, 100% { opacity: 0.3; transform: scale(0.6); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+        @keyframes shootingStar {
+            0% { 
+                opacity: 0; 
+                transform: translateX(-100px) translateY(100px) rotate(-45deg); 
+            }
+            5% { opacity: 1; }
+            95% { opacity: 1; }
+            100% { 
+                opacity: 0; 
+                transform: translateX(100vw) translateY(-100px) rotate(-45deg); 
+            }
+        }
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 560px;
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 2rem 1.75rem 3rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(139, 124, 248, 0.3);
+        }
+        h1 {
+            margin: 0;
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            line-height: 1.2;
+            word-break: break-word;
+            white-space: normal;
+            min-height: 3.2rem;
+            text-shadow: 0 2px 10px rgba(139, 124, 248, 0.5);
+        }
+        .friend-name {
+            color: var(--primary);
+            font-weight: bold;
+            text-shadow: 0 0 20px var(--primary);
+        }
+        .typewriter { display: inline-block; }
+        .cursor { 
+            display: inline-block; 
+            width: 2px; 
+            background: var(--primary); 
+            margin-left: 4px; 
+            animation: blink 1s step-end infinite; 
+            vertical-align: bottom; 
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+        .letter-container {
+            display: none;
+            margin-top: 1.5rem;
+            background: var(--letter-bg);
+            padding: 1.6rem 1.6rem 1.8rem;
+            border-radius: 14px;
+            box-shadow: 0 25px 60px -10px rgba(0,0,0,0.3);
+            font-family: Georgia, "Times New Roman", serif;
+            white-space: pre-wrap;
+            transform-origin: top;
+            text-align: left;
+            position: relative;
+            border: 1px solid rgba(139, 124, 248, 0.4);
+            backdrop-filter: blur(10px);
+        }
+        .letter-header { 
+            font-size: 0.75rem; 
+            color: var(--secondary); 
+            position: absolute; 
+            top: 10px; 
+            right: 12px; 
+        }
+        .btn { 
+            cursor: pointer; 
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none; 
+            color: #fff; 
+            padding: 0.9rem 1.4rem; 
+            font-size: 1rem; 
+            border-radius: 999px; 
+            font-weight: 600; 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 8px; 
+            transition: var(--transition); 
+            margin-top: 1rem; 
+            box-shadow: 0 8px 25px rgba(139, 124, 248, 0.3);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+        .btn:hover { 
+            filter: brightness(1.1); 
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(139, 124, 248, 0.4);
+        }
+        .btn:active { transform: scale(0.97); }
+        /* Reply Icon - Night Theme */
+        .reply-icon {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            color: white;
+            box-shadow: 0 8px 25px rgba(139, 124, 248, 0.4);
+        }
+        .reply-icon:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 35px rgba(139, 124, 248, 0.6);
+            filter: brightness(1.2);
+        }
+        .letter-container.show .reply-icon {
+            opacity: 0.9;
+            transition-delay: 1s;
+        }
+        /* Music Toggle - Night Theme */
+        .music-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(30, 41, 59, 0.9);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 6px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(139, 124, 248, 0.3);
+        }
+        .music-toggle:hover {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 6px 20px rgba(139, 124, 248, 0.5);
+        }
+        /* Reply Modal - Night Theme */
+        .reply-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 1rem;
+            backdrop-filter: blur(5px);
+        }
+        .reply-box {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: var(--shadow);
+            position: relative;
+            border: 1px solid rgba(139, 124, 248, 0.3);
+            backdrop-filter: blur(20px);
+        }
+        .reply-box h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            text-align: center;
+            text-shadow: 0 2px 10px rgba(139, 124, 248, 0.3);
+        }
+        .reply-textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 1rem;
+            border: 2px solid rgba(139, 124, 248, 0.3);
+            border-radius: 12px;
+            font-family: Georgia, serif;
+            font-size: 1rem;
+            resize: vertical;
+            background: var(--letter-bg);
+            color: var(--text);
+            backdrop-filter: blur(10px);
+        }
+        .reply-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(139, 124, 248, 0.3);
+        }
+        .send-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 6px 20px rgba(139, 124, 248, 0.3);
+        }
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(139, 124, 248, 0.5);
+            filter: brightness(1.1);
+        }
+        .cancel-btn {
+            background: rgba(71, 85, 105, 0.8);
+            color: var(--text);
+            border: 1px solid rgba(139, 124, 248, 0.2);
+        }
+        .cancel-btn:hover {
+            background: rgba(71, 85, 105, 1);
+            border-color: var(--primary);
+        }
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text);
+        }
+        .close-modal:hover {
+            color: var(--primary);
+        }
+        /* Confetti */
+        .confetti { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            pointer-events: none; 
+            z-index: 999; 
+        }
+        .confetti-piece { 
+            position: absolute; 
+            width: 8px; 
+            height: 8px; 
+            opacity: 0; 
+            border-radius: 50%; 
+        }
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .container { 
+                padding: 1.6rem 1rem 2.5rem; 
+                margin: 10px;
+            }
+            
+            h1 { 
+                font-size: clamp(1.6rem, 6vw, 2.4rem);
+                line-height: 1.3;
+            }
+            
+            .letter-container {
+                padding: 1.2rem;
+                font-size: 0.95rem;
+            }
+            
+            .music-toggle {
+                top: 10px;
+                right: 10px;
+                padding: 5px 10px;
+                font-size: 0.75rem;
+            }
+        }
+        @media (max-width: 480px) {
+            h1 { 
+                font-size: 1.8rem;
+                min-height: 2.8rem;
+            }
+            
+            .container {
+                padding: 1.2rem 0.8rem 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Stars -->
+    <div class="stars" id="starsContainer"></div>
+    <!-- Music Toggle -->
+    <button class="music-toggle" id="musicToggle">🚀</button>
+    <div class="container">
+        <h1>
+            <span class="typewriter" id="welcome"></span>
+            <span class="cursor"></span>
+        </h1>
+        
+        <button class="btn" id="showLetterBtn">🚀 Open My Letter</button>
+        
+        <div id="letter" class="letter-container">
+            <div class="letter-header">For my rocket partner, Aug 4, 2025</div>
+            <div id="letterText"></div>
+            <button class="reply-icon" id="replyBtn" title="Reply to Letter">💬</button>
+        </div>
+    </div>
+    <!-- Reply Modal -->
+    <div class="reply-modal" id="replyModal">
+        <div class="reply-box">
+            <button class="close-modal" id="closeModal">×</button>
+            <h3>🚀 Reply to Fardin</h3>
+            <textarea class="reply-textarea" id="replyTextarea" placeholder="Dear Fardin,
+Thank you for the amazing Friendship Day message...
+Looking forward to our next rocket launch!
+Your teammate,
+Shahriyer"></textarea>
+            <div class="reply-buttons">
+                <button class="reply-btn cancel-btn" id="cancelReply">Cancel</button>
+                <button class="reply-btn send-btn" id="sendReply">🚀 Send Reply</button>
+            </div>
+        </div>
+    </div>
+    <div class="confetti" id="confettiContainer"></div>
+    <script>
+        // ==== CUSTOMIZATION ====
+        const friendName = "Shahriyer";
+        const yourEmail = "yeasinahamad2516@gmail.com";
+        const letterContent = `Dear ${friendName},
+
+Happy Friendship Day to my amazing rocket-building partner!
+
+From designing our first PVC rocket motor with NPK fertilizer and sugar, to planning those innovative launches on a budget - you've been the perfect teammate. Your creativity and hands-on approach make every experiment exciting, and I couldn't ask for a better partner in this rocket creation journey.
+
+Thanks for sharing the dream of reaching the sky with homemade rockets, dividing the work fairly, and always being ready to try something new. Our friendship goes beyond just building rockets - you're a true friend who I can trust with crazy ideas and challenging projects.
+
+Here's to more successful launches and our continued partnership in innovation!
+
+Your rocket teammate and friend,
+Fardin
+
+P.S. Can't wait for our next launch! 🚀`;
+
+        // ==== ELEMENTS ====
+        const welcomeEl = document.getElementById("welcome");
+        const showLetterBtn = document.getElementById("showLetterBtn");
+        const letterEl = document.getElementById("letter");
+        const letterTextEl = document.getElementById("letterText");
+        const replyBtn = document.getElementById("replyBtn");
+        const musicToggle = document.getElementById("musicToggle");
+        const confettiContainer = document.getElementById("confettiContainer");
+        const replyModal = document.getElementById("replyModal");
+        const replyTextarea = document.getElementById("replyTextarea");
+        const sendReply = document.getElementById("sendReply");
+        const cancelReply = document.getElementById("cancelReply");
+        const closeModal = document.getElementById("closeModal");
+
+        // ==== AUDIO ====
+        let audio;
+        let ambientOn = false;
+
+        function initAmbient() {
+            audio = new Audio('friendship-212029.mp3'); // Replace with your ambient music file
+            audio.loop = true;
+            audio.volume = 0.3;
+        }
+
+        function toggleMusic() {
+            if (!audio) initAmbient();
+            
+            if (!ambientOn) {
+                audio.play().catch(e => console.log('Audio play failed:', e));
+                musicToggle.textContent = '🔕';
+                ambientOn = true;
+            } else {
+                audio.pause();
+                musicToggle.textContent = '🚀';
+                ambientOn = false;
+            }
+        }
+
+        // ==== TYPEWRITER ====
+        function typeWriter(text, el, delay = 60, cb) {
+            let i = 0;
+            el.textContent = "";
+            function step() {
+                if (i <= text.length) {
+                    el.textContent = text.slice(0, i);
+                    i++;
+                    setTimeout(step, delay);
+                } else if (cb) { cb(); }
+            }
+            step();
+        }
+
+        // ==== ENHANCED FLOATING STARS ====
+        function createStars() {
+            const starsContainer = document.getElementById('starsContainer');
+            const colors = [
+                'rgba(255, 255, 255, 0.9)',
+                'rgba(139, 124, 248, 0.8)',
+                'rgba(196, 181, 253, 0.7)',
+                'rgba(224, 215, 255, 0.6)',
+                'rgba(255, 215, 0, 0.8)',
+                'rgba(255, 182, 193, 0.7)'
+            ];
+            
+            // Regular twinkling stars
+            for (let i = 0; i < 80; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = Math.random() * 3 + 1;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.background = colors[Math.floor(Math.random() * colors.length)];
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 4 + 's';
+                starsContainer.appendChild(star);
+            }
+            
+            // Bright sparkling stars
+            for (let i = 0; i < 20; i++) {
+                const star = document.createElement('div');
+                star.className = 'star bright';
+                const size = Math.random() * 4 + 2;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.background = colors[Math.floor(Math.random() * 3)]; // Brighter colors
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+            
+            // Shooting stars
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => {
+                    const star = document.createElement('div');
+                    star.className = 'star shooting';
+                    star.style.width = '2px';
+                    star.style.height = '60px';
+                    star.style.background = 'linear-gradient(to bottom, rgba(255,255,255,1), transparent)';
+                    star.style.left = Math.random() * 50 + '%';
+                    star.style.top = Math.random() * 30 + '%';
+                    star.style.animationDelay = Math.random() * 8 + 's';
+                    starsContainer.appendChild(star);
+                    
+                    // Remove after animation
+                    setTimeout(() => star.remove(), 8000);
+                }, i * 15000); // Stagger shooting stars
+            }
+        }
+
+        // ==== CONFETTI ====
+        function launchConfetti(particleCount = 120) {
+            const colors = ["#8b7cf8", "#c4b5fd", "#e0d7ff", "#a78bfa", "#ddd6fe", "#fbbf24"];
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const div = document.createElement("div");
+                div.classList.add("confetti-piece");
+                div.style.background = colors[Math.floor(Math.random() * colors.length)];
+                const size = Math.random() * 12 + 6;
+                div.style.width = size + "px";
+                div.style.height = size + "px";
+                div.style.left = Math.random() * width + "px";
+                div.style.top = (Math.random() * -60) + "px";
+                div.style.boxShadow = `0 0 6px ${colors[Math.floor(Math.random() * colors.length)]}`;
+                confettiContainer.appendChild(div);
+                
+                const duration = Math.random() * 1.3 + 1.4;
+                const rotate = Math.random() * 360;
+                const start = performance.now();
+                
+                function animateConfetti(now) {
+                    const t = (now - start) / (duration * 1000);
+                    if (t > 1) { div.remove(); return; }
+                    const ease = 1 - Math.pow(1 - t, 3);
+                    div.style.transform = `translate3d(0, ${ease * (height + 60)}px, 0) rotate(${rotate + t * 360}deg)`;
+                    div.style.opacity = 1 - t;
+                    requestAnimationFrame(animateConfetti);
+                }
+                requestAnimationFrame(animateConfetti);
+            }
+        }
+
+        // ==== CELEBRATION POPUP ====
+        function showYeeText() {
+            const yee = document.createElement("div");
+            yee.textContent = "Launch! 🚀";
+            yee.style.position = "fixed";
+            yee.style.left = "50%";
+            yee.style.top = "45%";
+            yee.style.transform = "translate(-50%, -50%) scale(0.6)";
+            yee.style.fontSize = "2.2rem";
+            yee.style.color = "#8b7cf8";
+            yee.style.zIndex = 1000;
+            yee.style.padding = "12px 18px";
+            yee.style.borderRadius = "14px";
+            yee.style.background = "rgba(255,255,255,0.9)";
+            yee.style.backdropFilter = "blur(6px)";
+            yee.style.fontWeight = "bold";
+            document.body.appendChild(yee);
+            
+            yee.animate([
+                { transform: "translate(-50%, -50%) scale(0.6)", opacity: 0 },
+                { transform: "translate(-50%, -60%) scale(1.2)", opacity: 1 },
+                { transform: "translate(-50%, -70%) scale(1)", opacity: 0 }
+            ], { duration: 1400, easing: "ease-out" }).onfinish = () => yee.remove();
+        }
+
+        // ==== EVENT LISTENERS ====
+        showLetterBtn.addEventListener("click", () => {
+            letterTextEl.textContent = letterContent;
+            letterEl.style.display = 'block';
+            letterEl.classList.add('show');
+            
+            letterEl.animate([
+                { transform: "scaleY(0.3) rotateX(15deg)", opacity: 0 },
+                { transform: "scaleY(1) rotateX(0deg)", opacity: 1 }
+            ], { duration: 700, easing: "cubic-bezier(.22,.61,.36,1)" });
+            
+            // Auto start music and effects
+            if (!ambientOn) toggleMusic();
+            launchConfetti(160);
+            showYeeText();
+        });
+
+        replyBtn.addEventListener('click', () => {
+            const replyText = `Dear Fardin,\n\nThank you for the amazing Friendship Day message! Our rocket-building partnership has been incredible, and I'm grateful for all the innovative projects we've worked on together.\n\nLooking forward to our next launch!\n\nYour teammate and friend,\n${friendName}`;
+            
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(replyText).then(() => {
+                    alert('🚀 Reply template copied to clipboard!');
+                });
+            } else {
+                alert('🚀 Here\'s a reply template:\n\n' + replyText);
+            }
+        });
+
+        musicToggle.addEventListener('click', toggleMusic);
+
+        // ==== INITIALIZATION ====
+        window.addEventListener('load', () => {
+            createStars();
+            const fullMsg = `Happy Friendship Day, ${friendName}!`;
+            typeWriter(fullMsg, welcomeEl, 60, () => {
+                welcomeEl.animate([
+                    { filter: 'brightness(1)' },
+                    { filter: 'brightness(1.1)' },
+                    { filter: 'brightness(1)' }
+                ], { duration: 800 });
+            });
+        });
+    </script>
+</body>
+</html>
